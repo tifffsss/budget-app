@@ -1,0 +1,47 @@
+@if (categoryResource.isLoading()) {
+  <div class="flex justify-content-center py-6">
+    <p-progress-spinner></p-progress-spinner>
+  </div>
+} @else if (categoryResource.error()) {
+  <small class="invalid-feedback">Impossible de charger les categories</small>
+} @else {
+  <p-card>
+    <form [formRoot]="categoryForm">
+      <div class="field">
+        <label for="title">Titre</label>
+        <input type="text" [formField]="categoryForm.name" id="title" pInputText class="w-full" />
+        @if (categoryForm.name().touched() && categoryForm.name().invalid()) {
+          @for (error of categoryForm.name().errors(); track error.kind) {
+            <small class="invalid-feedback">{{ error.message }}</small>
+          }
+        }
+      </div>
+      <div class="field">
+        <label for="icon">Icone</label>
+        <div class="icon-grid">
+        @for (icon of icons; track icon.value) {
+          <label class="icon-option">
+            <input type="radio"
+                  [value]="icon.value"
+                  [formField]="categoryForm.icon" />
+            <i [class]="icon.value" aria-hidden="true"></i>
+            <span class="sr-only">{{ icon.label }}</span>
+          </label>
+        }
+        </div>
+      </div>
+      @for (error of categoryForm().errors(); track error.kind) {
+        <small class="block mb-3" style="color: var(--p-red-500)">{{ error.message }}</small>
+      }
+      <div class="flex justify-content-end gap-2">
+        <button pButton type="button" (click)="closed.emit()" severity="secondary">Annuler</button>
+        <button pButton type="submit" [disabled]="categoryForm().submitting()">
+          @if (categoryForm().submitting()) {
+            <i class="pi pi-spinner pi-spin"></i>
+          }
+          {{ categoryId() ? 'Modifier' : 'Créer' }}
+        </button>
+      </div>
+    </form>
+  </p-card>
+}
