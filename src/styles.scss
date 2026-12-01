@@ -2,25 +2,25 @@
 @import 'primeicons/primeicons.css';
 
 :root {
-    --app-bg: #f4f5f9;
-    --card-bg: #ffffff;
-    --text: #111827;
-    --text-muted: #6b7280;
-    --green: #16a34a;
-    --red: #ef4444;
-    --radius: 20px;
+  --app-bg: #f4f5f9;
+  --card-bg: #ffffff;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --green: #16a34a;
+  --red: #ef4444;
+  --radius: 20px;
 }
 
 :root.app-dark {
-    --app-bg: #111827;
-    --text: #ffffff;
+  --app-bg: #111827;
+  --text: #ffffff;
 }
 
 body {
-    margin: 0;
-    background: var(--app-bg);
-    color: var(--text);
-    font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
 .sr-only {
@@ -36,34 +36,34 @@ body {
 }
 
 .container {
-    max-width: 40rem;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 .invalid-feedback {
-    color: var(--p-red-500);
+  color: var(--p-red-500);
 }
 
 .p-inputtext.p-invalid.ng-untouched {
-    border-color: var(--p-inputtext-border-color);
+  border-color: var(--p-inputtext-border-color);
 }
 
 .p-select.p-invalid.ng-untouched {
-    border-color: var(--p-select-border-color);
+  border-color: var(--p-select-border-color);
 }
 
 .field > label {
-    font-size: 0.75rem;
-    color: var(--p-text-muted-color);
-    margin-bottom: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--p-text-muted-color);
+  margin-bottom: 0.2rem;
 }
 
 .p-card {
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    padding: 1rem;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.04);
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.04);
 }

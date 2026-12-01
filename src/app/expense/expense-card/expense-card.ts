@@ -1,5 +1,5 @@
-import { Component, input } from '@angular/core';
-import { Expense } from '../expense.model';
+import { Component, input } from '@angular/core'
+import { Expense } from '../expense.model'
 import { Card } from 'primeng/card'
 import { RouterLink } from '@angular/router'
 import { CurrencyPipe, DatePipe } from '@angular/common'

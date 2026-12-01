@@ -1,17 +1,17 @@
-import { Component, inject, input, linkedSignal, output, signal } from '@angular/core';
-import { form, FormField, FormRoot, min, minLength, required } from '@angular/forms/signals';
-import { finalize, firstValueFrom } from 'rxjs';
+import { Component, inject, input, linkedSignal, output, signal } from '@angular/core'
+import { form, FormField, FormRoot, min, minLength, required } from '@angular/forms/signals'
+import { finalize, firstValueFrom } from 'rxjs'
 import { InputTextModule } from 'primeng/inputtext'
 import { SelectModule } from 'primeng/select'
 import { ButtonDirective } from 'primeng/button'
 import { ProgressSpinnerModule } from 'primeng/progressspinner'
-import { ExpenseInput } from '../expense.model';
-import { MessageService } from 'primeng/api';
-import { ExpenseService } from '../expense-service';
-import { CategoryService } from '../../category/category-service';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { ExpenseInput } from '../expense.model'
+import { MessageService } from 'primeng/api'
+import { ExpenseService } from '../expense-service'
+import { CategoryService } from '../../category/category-service'
+import { toSignal } from '@angular/core/rxjs-interop'
 import { Card } from 'primeng/card'
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router'
 
 @Component({
   imports: [
@@ -22,8 +22,8 @@ import { Router, RouterLink } from '@angular/router';
     FormRoot,
     ButtonDirective,
     Card,
-    RouterLink
-],
+    RouterLink,
+  ],
   selector: 'app-expense-form',
   styleUrl: './expense-form.scss',
   templateUrl: './expense-form.html',
@@ -37,7 +37,7 @@ export class ExpenseForm {
   categories = toSignal(this.categoryService.getCategories())
   deleting = signal(false)
   expenseId = input<string>()
-  
+
   expenseResource = this.expenseService.getExpense(() => this.expenseId())
 
   expenseModel = linkedSignal<ExpenseInput>(() => {

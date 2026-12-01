@@ -1,8 +1,8 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal } from '@angular/core'
+import { RouterOutlet } from '@angular/router'
 import { Navbar } from './navbar/navbar'
 import { Toast } from 'primeng/toast'
-import { Header } from './header/header';
+import { Header } from './header/header'
 
 @Component({
   imports: [RouterOutlet, Navbar, Toast, Header],
@@ -11,5 +11,5 @@ import { Header } from './header/header';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('budget-frontend');
+  protected readonly title = signal('budget-frontend')
 }

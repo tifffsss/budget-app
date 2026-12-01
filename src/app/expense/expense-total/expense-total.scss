@@ -17,11 +17,8 @@
   margin: 1rem auto;
   border-radius: 50%;
   // la partie colorée va de 0 à --progress, le reste est gris
-  background: conic-gradient(
-    var(--p-primary-color) var(--progress),
-    var(--p-surface-200) 0
-  );
-  transition: --progress 0.8s ease-out;   // ← le rond se remplit
+  background: conic-gradient(var(--p-primary-color) var(--progress), var(--p-surface-200) 0);
+  transition: --progress 0.8s ease-out; // ← le rond se remplit
 }
 
 .inner {
@@ -37,6 +34,6 @@
 .amount {
   font-size: 1.2rem;
   font-weight: 700;
-  transition: --total 0.8s ease-out;      // ← le chiffre défile
+  transition: --total 0.8s ease-out; // ← le chiffre défile
   counter-reset: total var(--total);
 }

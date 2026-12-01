@@ -10,11 +10,18 @@
 } @else {
   <div class="flex grid justify-content-center gap-3 my-6">
     @for (category of categories.value(); track category.id) {
-      <div class="category-item"><i [class]="category.icon"></i>{{ category.name | titlecase }}</div>
+      <div class="category-item">
+        <i [class]="category.icon"></i>{{ category.name | titlecase }}
+      </div>
     }
   </div>
 }
 
-<p-dialog header="Nouvelle catégorie de dépense" [(visible)]="formVisible" [modal]="true" [style]="{ width: '30rem' }">
-  <app-category-form (closed)="formVisible.set(false)"/>
+<p-dialog
+  header="Nouvelle catégorie de dépense"
+  [(visible)]="formVisible"
+  [modal]="true"
+  [style]="{ width: '30rem' }"
+>
+  <app-category-form (closed)="formVisible.set(false)" />
 </p-dialog>

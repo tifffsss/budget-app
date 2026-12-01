@@ -8,8 +8,8 @@
     <p-progress-spinner />
   </div>
 } @else {
-  <app-expense-total [expenses]="expenses.value()"/>
+  <app-expense-total [expenses]="expenses.value()" />
   @for (expense of expenses.value(); track expense.id) {
-    <app-expense-card [expense]="expense"/>
+    <app-expense-card [expense]="expense" />
   }
 }

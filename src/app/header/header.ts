@@ -29,19 +29,17 @@ export class Header {
   }
 
   logout() {
-    this.authService
-      .logout()
-      .subscribe({
-        next: () => {
-          void this.router.navigate(['/'])
-        },
-        error: () => {
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Erreur',
-            detail: 'La déconnexion a échoué',
-          })
-        },
-      })
+    this.authService.logout().subscribe({
+      next: () => {
+        void this.router.navigate(['/'])
+      },
+      error: () => {
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Erreur',
+          detail: 'La déconnexion a échoué',
+        })
+      },
+    })
   }
 }

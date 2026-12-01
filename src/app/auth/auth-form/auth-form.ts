@@ -47,7 +47,7 @@ export class AuthForm {
   loginForm = form(
     this.loginModel,
     (schemaPath) => {
-      required(schemaPath.username, { message: 'Le nom d\'utilisateur est requis' })
+      required(schemaPath.username, { message: "Le nom d'utilisateur est requis" })
       required(schemaPath.password, { message: 'Le mot de passe est requis' })
       minLength(schemaPath.password, 4, { message: 'Le mot de passe est requis (min 4 char.)' })
     },

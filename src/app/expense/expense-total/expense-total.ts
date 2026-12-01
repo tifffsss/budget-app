@@ -1,5 +1,5 @@
-import { Component, computed, input } from '@angular/core';
-import { Expense } from '../expense.model';
+import { Component, computed, input } from '@angular/core'
+import { Expense } from '../expense.model'
 import { CurrencyPipe } from '@angular/common'
 
 @Component({
@@ -9,8 +9,8 @@ import { CurrencyPipe } from '@angular/common'
   templateUrl: './expense-total.html',
 })
 export class ExpenseTotal {
-  expenses = input.required<Expense[]>();
-  budget = input(2000);
-  total = computed(() => this.expenses().reduce((sum, e) => sum + e.amount, 0));
-  percent = computed(() => Math.min((this.total() / this.budget()) * 100, 100));
+  expenses = input.required<Expense[]>()
+  budget = input(2000)
+  total = computed(() => this.expenses().reduce((sum, e) => sum + e.amount, 0))
+  percent = computed(() => Math.min((this.total() / this.budget()) * 100, 100))
 }

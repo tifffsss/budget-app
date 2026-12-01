@@ -19,15 +19,13 @@
       <div class="field">
         <label for="icon">Icone</label>
         <div class="icon-grid">
-        @for (icon of icons; track icon.value) {
-          <label class="icon-option">
-            <input type="radio"
-                  [value]="icon.value"
-                  [formField]="categoryForm.icon" />
-            <i [class]="icon.value" aria-hidden="true"></i>
-            <span class="sr-only">{{ icon.label }}</span>
-          </label>
-        }
+          @for (icon of icons; track icon.value) {
+            <label class="icon-option">
+              <input type="radio" [value]="icon.value" [formField]="categoryForm.icon" />
+              <i [class]="icon.value" aria-hidden="true"></i>
+              <span class="sr-only">{{ icon.label }}</span>
+            </label>
+          }
         </div>
       </div>
       @for (error of categoryForm().errors(); track error.kind) {

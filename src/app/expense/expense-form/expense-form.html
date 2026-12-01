@@ -2,85 +2,91 @@
   <h1 class="m-0 text-2xl font-semibold">Dépense</h1>
 </div>
 @if (expenseResource.isLoading()) {
-    <div class="flex justify-content-center py-6">
-        <p-progress-spinner></p-progress-spinner>
-    </div>
+  <div class="flex justify-content-center py-6">
+    <p-progress-spinner></p-progress-spinner>
+  </div>
 } @else if (expenseResource.error()) {
-    <small class="invalid-feedback">Impossible de charger la dépense</small>
+  <small class="invalid-feedback">Impossible de charger la dépense</small>
 } @else {
-    <p-card class="mb-3 p-0">
-        <form [formRoot]="expenseForm">
-            <div class="field">
-                <label for="title">Nom de ma dépense</label>
-                <input type="text" [formField]="expenseForm.label" id="title" pInputText class="w-full" />
-                @if (expenseForm.label().touched() && expenseForm.label().invalid()) {
-                    @for (error of expenseForm.label().errors(); track error.kind) {
-                        <small class="invalid-feedback">{{ error.message }}</small>
-                    }
-                }
-            </div>
-            <div class="field">
-                <label for="amount">Montant</label>
-                <input type="number" [formField]="expenseForm.amount" id="amount" pInputText class="w-full" />
-                @if (expenseForm.amount().touched() && expenseForm.amount().invalid()) {
-                    @for (error of expenseForm.amount().errors(); track error.kind) {
-                        <small class="invalid-feedback">{{ error.message }}</small>
-                    }
-                }
-            </div>
-            <div class="field">
-                <label for="category">Thème</label>
-                <p-select
-                [formField]="expenseForm.categoryId"
-                inputId="category"
-                class="w-full"
-                optionValue="id"
-                optionLabel="name"
-                [options]="categories()"
-                />
-                @if (expenseForm.categoryId().touched() && expenseForm.categoryId().invalid()) {
-                    @for (error of expenseForm.categoryId().errors(); track error.kind) {
-                        <small class="invalid-feedback">{{ error.message }}</small>
-                    }
-                }
-            </div>
-            <div class="field">
-                <label for="date">Date</label>
-                <input type="date" [formField]="expenseForm.date" id="date" pInputText class="w-full" />
-                @if (expenseForm.date().touched() && expenseForm.date().invalid()) {
-                    @for (error of expenseForm.date().errors(); track error.kind) {
-                        <small class="invalid-feedback">{{ error.message }}</small>
-                    }
-                }
-            </div>
-        @for (error of expenseForm().errors(); track error.kind) {
-            <small class="block mb-3" style="color: var(--p-red-500)">{{ error.message }}</small>
+  <p-card class="mb-3 p-0">
+    <form [formRoot]="expenseForm">
+      <div class="field">
+        <label for="title">Nom de ma dépense</label>
+        <input type="text" [formField]="expenseForm.label" id="title" pInputText class="w-full" />
+        @if (expenseForm.label().touched() && expenseForm.label().invalid()) {
+          @for (error of expenseForm.label().errors(); track error.kind) {
+            <small class="invalid-feedback">{{ error.message }}</small>
+          }
         }
-        <div class="flex justify-content-end gap-2">
-            @if (expenseId()) {
-            <button
-                pButton
-                type="button"
-                class="mr-auto"
-                severity="danger"
-                outlined
-                [disabled]="deleting()"
-                (click)="deleteExpense()"
-            >
-                @if (deleting()) {
-                <i class="pi pi-spinner pi-spin"></i>
-                }
-                Supprimer
-            </button>
+      </div>
+      <div class="field">
+        <label for="amount">Montant</label>
+        <input
+          type="number"
+          [formField]="expenseForm.amount"
+          id="amount"
+          pInputText
+          class="w-full"
+        />
+        @if (expenseForm.amount().touched() && expenseForm.amount().invalid()) {
+          @for (error of expenseForm.amount().errors(); track error.kind) {
+            <small class="invalid-feedback">{{ error.message }}</small>
+          }
+        }
+      </div>
+      <div class="field">
+        <label for="category">Thème</label>
+        <p-select
+          [formField]="expenseForm.categoryId"
+          inputId="category"
+          class="w-full"
+          optionValue="id"
+          optionLabel="name"
+          [options]="categories()"
+        />
+        @if (expenseForm.categoryId().touched() && expenseForm.categoryId().invalid()) {
+          @for (error of expenseForm.categoryId().errors(); track error.kind) {
+            <small class="invalid-feedback">{{ error.message }}</small>
+          }
+        }
+      </div>
+      <div class="field">
+        <label for="date">Date</label>
+        <input type="date" [formField]="expenseForm.date" id="date" pInputText class="w-full" />
+        @if (expenseForm.date().touched() && expenseForm.date().invalid()) {
+          @for (error of expenseForm.date().errors(); track error.kind) {
+            <small class="invalid-feedback">{{ error.message }}</small>
+          }
+        }
+      </div>
+      @for (error of expenseForm().errors(); track error.kind) {
+        <small class="block mb-3" style="color: var(--p-red-500)">{{ error.message }}</small>
+      }
+      <div class="flex justify-content-end gap-2">
+        @if (expenseId()) {
+          <button
+            pButton
+            type="button"
+            class="mr-auto"
+            severity="danger"
+            outlined
+            [disabled]="deleting()"
+            (click)="deleteExpense()"
+          >
+            @if (deleting()) {
+              <i class="pi pi-spinner pi-spin"></i>
             }
-            <button pButton type="button" [routerLink]="['/']" severity="secondary">Annuler</button>
-            <button pButton type="submit" [disabled]="expenseForm().submitting()">
-            @if (expenseForm().submitting()) {
-                <i class="pi pi-spinner pi-spin"></i>
-            }
-            {{ expenseId() ? 'Modifier' : 'Créer' }}
-            </button>
-        </div>
-        </form>
-    </p-card>
+            Supprimer
+          </button>
+        }
+        <button pButton type="button" [routerLink]="['/']" severity="secondary">Annuler</button>
+        <button pButton type="submit" [disabled]="expenseForm().submitting()">
+          @if (expenseForm().submitting()) {
+            <i class="pi pi-spinner pi-spin"></i>
+          }
+          {{ expenseId() ? 'Modifier' : 'Créer' }}
+        </button>
+      </div>
+    </form>
+  </p-card>
 }

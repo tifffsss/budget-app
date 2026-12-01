@@ -1,6 +1,6 @@
-import { Routes } from '@angular/router';
+import { Routes } from '@angular/router'
 import { authGuard } from './auth/auth-guard'
-import { guestGuard } from './auth/guest-guard';
+import { guestGuard } from './auth/guest-guard'
 
 export const routes: Routes = [
   { path: '', redirectTo: 'expenses', pathMatch: 'full' },
@@ -24,6 +24,7 @@ export const routes: Routes = [
   {
     path: 'categories',
     canActivate: [authGuard],
-    loadComponent: () => import('./category/category-list/category-list').then((m) => m.CategoryList),
+    loadComponent: () =>
+      import('./category/category-list/category-list').then((m) => m.CategoryList),
   },
 ]

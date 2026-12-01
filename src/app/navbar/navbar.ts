@@ -11,5 +11,4 @@ import { AuthService } from '../auth/auth-service'
 })
 export class Navbar {
   authService = inject(AuthService)
-
 }

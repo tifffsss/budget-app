@@ -1,7 +1,7 @@
 export interface Category {
-    id: string
-    name: string
-    icon: string
+  id: string
+  name: string
+  icon: string
 }
 
-export type CategoryInput = Omit<Category, 'id'>;
+export type CategoryInput = Omit<Category, 'id'>

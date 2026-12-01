@@ -3,7 +3,7 @@ import { ButtonDirective } from 'primeng/button'
 import { ProgressSpinnerModule } from 'primeng/progressspinner'
 import { ExpenseService } from '../expense-service'
 import { ExpenseCard } from '../expense-card/expense-card'
-import { RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router'
 import { ExpenseTotal } from '../expense-total/expense-total'
 
 @Component({
@@ -13,5 +13,5 @@ import { ExpenseTotal } from '../expense-total/expense-total'
   templateUrl: './expense-list.html',
 })
 export class ExpenseList {
-    readonly expenses = inject(ExpenseService).loadExpenses()
+  readonly expenses = inject(ExpenseService).loadExpenses()
 }

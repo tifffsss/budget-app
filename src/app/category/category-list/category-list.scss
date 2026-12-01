@@ -1,21 +1,21 @@
 .category-item {
-    width: 5rem;
-    text-align: center;
-    font-size: .8rem;
+  width: 5rem;
+  text-align: center;
+  font-size: 0.8rem;
 
-    i {
-        color: var(--p-button-primary-color);
-        background: var(--p-button-primary-background);
-        border: 1px solid var(--p-button-primary-border-color);
-        padding: var(--p-button-padding-y) var(--p-button-padding-x);
-        font-size: 2rem;
-        font-weight: var(--p-button-label-font-weight);
-        border-radius: 50%;
-        width: 5rem;
-        height: 5rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: .5rem;
-    }
+  i {
+    color: var(--p-button-primary-color);
+    background: var(--p-button-primary-background);
+    border: 1px solid var(--p-button-primary-border-color);
+    padding: var(--p-button-padding-y) var(--p-button-padding-x);
+    font-size: 2rem;
+    font-weight: var(--p-button-label-font-weight);
+    border-radius: 50%;
+    width: 5rem;
+    height: 5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+  }
 }
