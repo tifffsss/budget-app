@@ -1,0 +1,42 @@
+@property --progress {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --total {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.ring {
+  position: relative;
+  width: 100px;
+  aspect-ratio: 1;
+  margin: 1rem auto;
+  border-radius: 50%;
+  // la partie colorée va de 0 à --progress, le reste est gris
+  background: conic-gradient(
+    var(--p-primary-color) var(--progress),
+    var(--p-surface-200) 0
+  );
+  transition: --progress 0.8s ease-out;   // ← le rond se remplit
+}
+
+.inner {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--p-surface-0);
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.amount {
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: --total 0.8s ease-out;      // ← le chiffre défile
+  counter-reset: total var(--total);
+}

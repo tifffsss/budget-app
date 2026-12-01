@@ -1,0 +1,15 @@
+<div class="flex justify-content-between align-items-center my-3">
+  <h1 class="m-0 text-2xl font-semibold">Dépenses</h1>
+  <button pButton icon="pi pi-plus" [routerLink]="['create']">Ajouter une dépense</button>
+</div>
+
+@if (expenses.isLoading()) {
+  <div class="flex justify-content-center">
+    <p-progress-spinner />
+  </div>
+} @else {
+  <app-expense-total [expenses]="expenses.value()"/>
+  @for (expense of expenses.value(); track expense.id) {
+    <app-expense-card [expense]="expense"/>
+  }
+}
