@@ -1,4 +1,4 @@
-import { Component, inject, input, linkedSignal, output, signal } from '@angular/core'
+import { Component, inject, input, linkedSignal, signal } from '@angular/core'
 import { form, FormField, FormRoot, min, minLength, required } from '@angular/forms/signals'
 import { finalize, firstValueFrom } from 'rxjs'
 import { InputTextModule } from 'primeng/inputtext'

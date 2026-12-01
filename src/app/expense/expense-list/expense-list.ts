@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core'
+import { Component, inject } from '@angular/core'
 import { ButtonDirective } from 'primeng/button'
 import { ProgressSpinnerModule } from 'primeng/progressspinner'
 import { ExpenseService } from '../expense-service'

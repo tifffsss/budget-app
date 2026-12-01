@@ -1,15 +1,16 @@
 # Budget — suivi de dépenses en Angular
 
-Application de suivi de dépenses : on enregistre ses dépenses par catégorie
-et on visualise son total par rapport à un budget mensuel.
+Application de suivi de dépenses : création de dépenses par catégorie
+et visualisation du total par rapport à un budget mensuel.
 
 Projet d'entraînement sur Angular 22 (signals, Signal Forms, PrimeNG, routing, guards, authentification).
-Le frontend est codé à la main. Le backend, une API REST NestJS qui stocke les données dans un fichier JSON,
-a été réalisé avec Claude Code
+Le frontend est codé à la main. Le backend a été réalisé avec Claude Code (API REST NestJS qui stocke les données dans un fichier JSON).
 
-![Liste des dépenses avec le total](docs/screenshot.png)
-
-![Liste des catégories](docs/screenshot2.png)
+<p align="center">
+  <img src="docs/screenshot.jpg" alt="Liste des dépenses avec le total" width="300">
+  <img src="docs/screenshot2.jpg" alt="Formulaire de création de dépense" width="300">
+  <img src="docs/screenshot3.jpg" alt="Liste des catégories" width="300">
+</p>
 
 ## Fonctionnalités
 
