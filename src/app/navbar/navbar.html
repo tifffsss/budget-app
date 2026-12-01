@@ -13,15 +13,4 @@
         <i class="pi pi-user"></i>
         Budget
     </a>
-    @if (authService.currentUser(); as currentUser) {
-        <a pButton text (click)="logout()">
-            <i class="pi pi-sign-out"></i>
-            Logout
-        </a>
-    } @else {
-        <a pButton text [routerLink]="['/auth']">
-            <i class="pi pi-user"></i>
-            Login
-        </a>
-    }
 </nav>

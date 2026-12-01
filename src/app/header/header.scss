@@ -1,0 +1,14 @@
+.app-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    gap: .5em;
+    a {
+        text-decoration: none;
+    }
+
+    a, button {
+        border: 1px solid var(--p-surface-200);
+    }
+}

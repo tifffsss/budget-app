@@ -1,0 +1,29 @@
+<header class="app-header">
+    <button
+        pButton
+        type="button"
+        [text]="true"
+        [rounded]="true"
+        severity="secondary"
+        (click)="toggleDarkMode()"
+        [attr.aria-label]="isDark() ? 'Activer le mode clair' : 'Activer le mode sombre'"
+    >
+    @if (isDark()) {
+        <i class="pi pi-sun" aria-hidden="true"></i>
+    } @else {
+        <i class="pi pi-moon" aria-hidden="true"></i>
+    }
+    </button>
+
+    @if (authService.currentUser(); as currentUser) {
+        <button pButton text (click)="logout()">
+            <i class="pi pi-sign-out"></i>
+            Logout
+        </button>
+    } @else {
+        <a pButton text [routerLink]="['/auth']">
+            <i class="pi pi-user"></i>
+            Login
+        </a>
+    }
+</header>

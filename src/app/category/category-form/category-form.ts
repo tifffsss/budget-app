@@ -60,7 +60,7 @@ export class CategoryForm {
     (schema) => {
       required(schema.name, { message: 'Le titre est requis' })
       minLength(schema.name, 3, { message: 'Le titre doit faire minimum 3 caractères' })
-      required(schema.icon, { message: 'Le prix est requis' })
+      required(schema.icon, { message: 'L\'icon est requis' })
     },
     {
       submission: {

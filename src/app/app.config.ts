@@ -42,7 +42,15 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withInterceptors([authInterceptor])), // withXhr() à ajouter quand on voudra uploader des factures et voir la progression
-    providePrimeNG({ theme: { preset: MyPreset }, license: environment.PRIMEUI_LICENSE_KEY }),
+    providePrimeNG({ 
+      theme: { 
+        preset: MyPreset,
+        options: {
+          darkModeSelector: '.app-dark'
+        }
+      },
+      license: environment.PRIMEUI_LICENSE_KEY }
+    ),
     provideSignalFormsConfig({
       classes: {
         'ng-untouched': (field) => !field.state().touched(),
