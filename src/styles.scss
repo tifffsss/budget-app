@@ -1,1 +1,90 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'primeflex/primeflex.css';
+@import 'primeicons/primeicons.css';
+
+:root {
+    --app-bg: #f4f5f9;
+    --card-bg: #ffffff;
+    --text: #111827;
+    --text-muted: #6b7280;
+    --green: #16a34a;
+    --red: #ef4444;
+    --radius: 20px;
+}
+
+body {
+    margin: 0;
+    background: var(--app-bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.container {
+    max-width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.invalid-feedback {
+    color: var(--p-red-500);
+}
+
+.p-inputtext.p-invalid.ng-untouched {
+    border-color: var(--p-inputtext-border-color);
+}
+
+.p-select.p-invalid.ng-untouched {
+    border-color: var(--p-select-border-color);
+}
+
+.field > label {
+    font-size: 0.75rem;
+    color: var(--p-text-muted-color);
+    margin-bottom: 0.2rem;
+}
+
+.p-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.04);
+}
+
+.expense-list { 
+    list-style: none; 
+    margin: 0; 
+    padding: 0;
+}
+
+.expense-item {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .9rem 1rem;
+    border-bottom: 1px solid #eef0f4;
+
+    &:last-child { 
+        border-bottom: none; 
+    }
+}
+
+.expense-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #eef0ff; color: #6366f1;
+}
+
+.expense-label {
+    flex: 1;
+    font-weight: 600;
+
+    small {
+        display: block;
+        color: var(--text-muted);
+        font-weight: 400;
+    }
+}
+
+.expense-amount { 
+    text-align: right;
+    font-weight: 600;
+}

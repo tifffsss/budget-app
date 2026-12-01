@@ -19,6 +19,7 @@ yarn-error.log
 *.launch
 .settings/
 *.sublime-workspace
+.DS_Store
 
 # Visual Studio Code
 .vscode/*
@@ -42,3 +43,5 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+/src/environments/environment.development.ts

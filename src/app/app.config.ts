@@ -1,10 +1,53 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeuix/themes/aura'
+import { MessageService } from 'primeng/api'
+import { definePreset } from '@primeuix/themes';
+import { environment } from '../environments/environment';
+import { authInterceptor } from './auth/auth-interceptor';
+import { firstValueFrom } from 'rxjs';
+import { AuthService } from './auth/auth-service';
+import { provideSignalFormsConfig } from '@angular/forms/signals';
+
+const MyPreset = definePreset(Aura, {
+  semantic: {
+    primary: {
+      50: '{indigo.50}',  100: '{indigo.100}', 200: '{indigo.200}',
+      300: '{indigo.300}', 400: '{indigo.400}', 500: '{indigo.500}',
+      600: '{indigo.600}', 700: '{indigo.700}', 800: '{indigo.800}',
+      900: '{indigo.900}', 950: '{indigo.950}'
+    },
+    colorScheme: {
+      light: {
+        surface: {
+          0: '#ffffff', 50: '#f4f5f9', 100: '#eceef3', 200: '#e2e5ec',
+          300: '#cbd0db', 400: '#9aa1b1', 500: '#6b7280', 600: '#4b5563',
+          700: '#374151', 800: '#1f2937', 900: '#111827', 950: '#0b0f19'
+        }
+      },
+    },
+    formField: {
+      hoverBorderColor: '{primary.color}',
+      borderRadius: '5rem'
+    }
+  }
+});
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideAppInitializer(() => firstValueFrom(inject(AuthService).loadCurrentUser())),
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes)
+    provideRouter(routes, withComponentInputBinding()),
+    provideHttpClient(withInterceptors([authInterceptor])), // withXhr() à ajouter quand on voudra uploader des factures et voir la progression
+    providePrimeNG({ theme: { preset: MyPreset }, license: environment.PRIMEUI_LICENSE_KEY }),
+    provideSignalFormsConfig({
+      classes: {
+        'ng-untouched': (field) => !field.state().touched(),
+      },
+    }),
+    MessageService,
   ]
 };

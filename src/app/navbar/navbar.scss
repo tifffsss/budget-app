@@ -1,0 +1,32 @@
+.navbar-logo {
+    text-decoration: none;
+    color: inherit;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.navbar-shadow {
+    box-shadow: 0 4px 6px -2px var(--p-primary-500);
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 0.5rem;
+    background: var(--p-content-background);
+    border-top: 1px solid var(--p-content-border-color);
+}
+
+.bottom-nav a {
+    flex-direction: column;
+    gap: 0.25rem;
+    text-decoration: none;
+}
+
+.active-link {
+    color: var(--p-primary-color);
+}

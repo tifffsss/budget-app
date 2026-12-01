@@ -1,0 +1,27 @@
+<nav class="bottom-nav" aria-label="Navigation principale">
+    <a pButton text routerLink="/expenses" routerLinkActive="active-link">
+        <i class="pi pi-list"></i>
+        Dépenses
+    </a>
+    @if (authService.currentUser(); as currentUser) {
+        <a pButton text routerLink="/categories">
+            <i class="pi pi-heart"></i>
+            Thèmes
+        </a>
+    }
+    <a pButton text routerLink="/budget">
+        <i class="pi pi-user"></i>
+        Budget
+    </a>
+    @if (authService.currentUser(); as currentUser) {
+        <a pButton text (click)="logout()">
+            <i class="pi pi-sign-out"></i>
+            Logout
+        </a>
+    } @else {
+        <a pButton text [routerLink]="['/auth']">
+            <i class="pi pi-user"></i>
+            Login
+        </a>
+    }
+</nav>

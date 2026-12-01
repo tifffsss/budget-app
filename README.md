@@ -1,59 +1,47 @@
-# BudgetFrontend
+# Budget — suivi de dépenses en Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Application de suivi de dépenses : on enregistre ses dépenses par catégorie
+et on visualise son total par rapport à un budget mensuel.
 
-## Development server
+Projet d'entraînement sur Angular 22 (signals, Signal Forms, PrimeNG, routing, guards, authentification).
+Le frontend est codé à la main. Le backend, une API REST NestJS qui stocke les données dans un fichier JSON,
+a été réalisé avec Claude Code
 
-To start a local development server, run:
+![Liste des dépenses avec le total](docs/screenshot.png)
 
-```bash
-ng serve
-```
+![Liste des catégories](docs/screenshot2.png)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Fonctionnalités
 
-## Code scaffolding
+- Liste, création, modification et suppression de dépenses
+- Catégories avec icônes, création réservée aux utilisateurs connectés
+- Total des dépenses avec anneau de progression animé en CSS
+- Inscription, connexion et déconnexion
+- Mode sombre
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Stack technique
 
-```bash
-ng generate component component-name
-```
+- **Angular 22** : composants standalone, signals, `linkedSignal`, `httpResource`, Signal Forms
+- **PrimeNG 22** avec un thème Aura personnalisé, PrimeFlex, PrimeIcons
+- Routing avec lazy loading, guards (`authGuard`, `guestGuard`) et intercepteur HTTP
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Lancer le projet
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Prérequis : Node 22, et le backend lancé sur `http://localhost:3000`.
 
 ```bash
-ng test
+npm install
+cp src/environments/environment.development.example.ts src/environments/environment.development.ts
+npm start
 ```
 
-## Running end-to-end tests
+Puis ouvrir http://localhost:4200
 
-For end-to-end (e2e) testing, run:
 
-```bash
-ng e2e
-```
+## Reste à faire
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Page Budget avec l'analyse des dépenses (graphique en barres par catégorie)
+- Modifier le budget à ne pas dépasser (2000 € par défaut pour l'instant)
+- Filtrer les dépenses par mois
+- Améliorer l'UX et le design
+- Compléter les tests unitaires
