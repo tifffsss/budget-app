@@ -7,9 +7,9 @@ Projet d'entraînement sur Angular 22 (signals, Signal Forms, PrimeNG, routing, 
 Le frontend est codé à la main. Le backend a été réalisé avec Claude Code (API REST NestJS qui stocke les données dans un fichier JSON).
 
 <p align="center">
-  <img src="docs/screenshot.jpg" alt="Liste des dépenses avec le total" width="300">
-  <img src="docs/screenshot2.jpg" alt="Formulaire de création de dépense" width="300">
-  <img src="docs/screenshot3.jpg" alt="Liste des catégories" width="300">
+  <img src="docs/screenshot.png" alt="Liste des dépenses avec le total" width="300">
+  <img src="docs/screenshot2.png" alt="Formulaire de création de dépense" width="300">
+  <img src="docs/screenshot3.png" alt="Liste des catégories" width="300">
 </p>
 
 ## Fonctionnalités
