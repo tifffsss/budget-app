@@ -42,7 +42,7 @@
           class="w-full"
           optionValue="id"
           optionLabel="name"
-          [options]="categories()"
+          [options]="categories.value()"
         />
         @if (expenseForm.categoryId().touched() && expenseForm.categoryId().invalid()) {
           @for (error of expenseForm.categoryId().errors(); track error.kind) {

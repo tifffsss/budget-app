@@ -9,10 +9,6 @@ export class CategoryService {
   baseUrl = environment.apiUrl + '/categories'
 
   getCategories() {
-    return this.httpClient.get<Category[]>(this.baseUrl)
-  }
-
-  loadCategories() {
     return httpResource<Category[]>(() => this.baseUrl, { defaultValue: [] })
   }
 

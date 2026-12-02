@@ -2,11 +2,11 @@
 
 <div
   class="ring"
-  [style.--progress]="percent() + '%'"
+  [style.--progress]="progress()"
   role="img"
-  aria-label="Progression des dépenses"
+  aria-label="{{ total() | currency: 'EUR' }} dépensés"
 >
   <div class="inner" aria-hidden="true">
-    <span class="amount" [style.--total]="total()">{{ total() | currency: 'EUR' }}</span>
+    <span class="amount">{{ total() | currency: 'EUR' }}</span>
   </div>
 </div>

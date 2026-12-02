@@ -4,12 +4,12 @@
     Dépenses
   </a>
   @if (authService.currentUser(); as currentUser) {
-    <a pButton text routerLink="/categories">
+    <a pButton text routerLink="/categories" routerLinkActive="active-link">
       <i class="pi pi-heart"></i>
       Thèmes
     </a>
   }
-  <a pButton text routerLink="/budget">
+  <a pButton text routerLink="/budget" routerLinkActive="active-link">
     <i class="pi pi-user"></i>
     Budget
   </a>

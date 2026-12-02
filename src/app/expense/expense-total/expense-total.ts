@@ -10,7 +10,9 @@ import { CurrencyPipe } from '@angular/common'
 })
 export class ExpenseTotal {
   expenses = input.required<Expense[]>()
+
+  // budget de base 2000€, à rendre dynamique
   budget = input(2000)
   total = computed(() => this.expenses().reduce((sum, e) => sum + e.amount, 0))
-  percent = computed(() => Math.min((this.total() / this.budget()) * 100, 100))
+  progress = computed(() => `${Math.min((this.total() / this.budget()) * 100, 100)}%`)
 }

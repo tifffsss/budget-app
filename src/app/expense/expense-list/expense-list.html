@@ -1,6 +1,9 @@
 <div class="flex justify-content-between align-items-center my-3">
   <h1 class="m-0 text-2xl font-semibold">Dépenses</h1>
-  <button pButton icon="pi pi-plus" [routerLink]="['create']">Ajouter une dépense</button>
+  <button pButton [routerLink]="['create']">
+    <i class="pi pi-plus" aria-hidden="true"></i>
+    Ajouter une dépense
+  </button>
 </div>
 
 @if (expenses.isLoading()) {

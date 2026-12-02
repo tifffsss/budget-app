@@ -1,12 +1,11 @@
 <header class="app-header">
   <button
     pButton
+    text
     type="button"
-    [text]="true"
-    [rounded]="true"
     severity="secondary"
     (click)="toggleDarkMode()"
-    [attr.aria-label]="isDark() ? 'Activer le mode clair' : 'Activer le mode sombre'"
+    [aria-label]="isDark() ? 'Activer le mode clair' : 'Activer le mode sombre'"
   >
     @if (isDark()) {
       <i class="pi pi-sun" aria-hidden="true"></i>

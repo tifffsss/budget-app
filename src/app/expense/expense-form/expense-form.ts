@@ -34,9 +34,15 @@ export class ExpenseForm {
   messageService = inject(MessageService)
   router = inject(Router)
 
-  categories = toSignal(this.categoryService.getCategories())
-  deleting = signal(false)
   expenseId = input<string>()
+  /*
+  // sans withComponentInputBinding dans appConfig providers, on utilise Activated route pour récupérer expenseId
+  private route = inject(ActivatedRoute)
+  expenseId = toSignal(this.route.paramMap.pipe(map((p) => p.get('expenseId') ?? undefined)))
+  */
+
+  categories = this.categoryService.getCategories()
+  deleting = signal(false)
 
   expenseResource = this.expenseService.getExpense(() => this.expenseId())
 

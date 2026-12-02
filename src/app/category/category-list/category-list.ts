@@ -13,6 +13,6 @@ import { TitleCasePipe } from '@angular/common'
   templateUrl: './category-list.html',
 })
 export class CategoryList {
-  readonly categories = inject(CategoryService).loadCategories()
+  readonly categories = inject(CategoryService).getCategories()
   readonly formVisible = signal(false)
 }
