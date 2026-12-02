@@ -8,7 +8,7 @@ export class ExpenseService {
   httpClient = inject(HttpClient)
   baseUrl = environment.apiUrl + '/expenses'
 
-  loadExpenses() {
+  getExpenses() {
     return httpResource<Expense[]>(() => this.baseUrl, { defaultValue: [] })
   }
 

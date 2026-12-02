@@ -12,7 +12,7 @@
     <form [formRoot]="expenseForm">
       <div class="field">
         <label for="title">Nom de ma dépense</label>
-        <input type="text" [formField]="expenseForm.label" id="title" pInputText class="w-full" />
+        <input [formField]="expenseForm.label" id="title" pInputText class="w-full" />
         @if (expenseForm.label().touched() && expenseForm.label().invalid()) {
           @for (error of expenseForm.label().errors(); track error.kind) {
             <small class="invalid-feedback">{{ error.message }}</small>
@@ -60,7 +60,7 @@
         }
       </div>
       @for (error of expenseForm().errors(); track error.kind) {
-        <small class="block mb-3" style="color: var(--p-red-500)">{{ error.message }}</small>
+        <small class="invalid-feedback block mb-3">{{ error.message }}</small>
       }
       <div class="flex justify-content-end gap-2">
         @if (expenseId()) {

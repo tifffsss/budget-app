@@ -13,5 +13,5 @@ import { ExpenseTotal } from '../expense-total/expense-total'
   templateUrl: './expense-list.html',
 })
 export class ExpenseList {
-  readonly expenses = inject(ExpenseService).loadExpenses()
+  readonly expenses = inject(ExpenseService).getExpenses()
 }

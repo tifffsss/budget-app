@@ -7,20 +7,11 @@ import { firstValueFrom } from 'rxjs'
 import { MessageService } from 'primeng/api'
 import { Card } from 'primeng/card'
 import { InputTextModule } from 'primeng/inputtext'
-import { SelectModule } from 'primeng/select'
 import { ButtonDirective } from 'primeng/button'
 import { ProgressSpinnerModule } from 'primeng/progressspinner'
 
 @Component({
-  imports: [
-    FormField,
-    FormRoot,
-    Card,
-    InputTextModule,
-    ButtonDirective,
-    ProgressSpinnerModule,
-    SelectModule,
-  ],
+  imports: [FormField, FormRoot, Card, InputTextModule, ButtonDirective, ProgressSpinnerModule],
   selector: 'app-category-form',
   styleUrl: './category-form.scss',
   templateUrl: './category-form.html',

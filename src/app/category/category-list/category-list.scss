@@ -4,13 +4,13 @@
   font-size: 0.8rem;
 
   i {
+    font-size: 2rem;
+    font-weight: var(--p-button-label-font-weight);
     color: var(--p-button-primary-color);
     background: var(--p-button-primary-background);
     border: 1px solid var(--p-button-primary-border-color);
-    padding: var(--p-button-padding-y) var(--p-button-padding-x);
-    font-size: 2rem;
-    font-weight: var(--p-button-label-font-weight);
     border-radius: 50%;
+    padding: var(--p-button-padding-y) var(--p-button-padding-x);
     width: 5rem;
     height: 5rem;
     display: inline-flex;

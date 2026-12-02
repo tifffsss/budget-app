@@ -61,7 +61,7 @@ export class ExpenseForm {
     this.expenseModel,
     (schema) => {
       required(schema.label, { message: 'Le titre est requis' })
-      minLength(schema.label, 3, { message: 'Le titre doit faire min 3 caractères' })
+      minLength(schema.label, 3, { message: 'Le titre doit faire minimum 3 caractères' })
       required(schema.amount, { message: 'Le montant est requis' })
       min(schema.amount, 0.1, { message: 'Le montant est requis' })
       required(schema.categoryId, { message: 'La catégorie est requise' })
@@ -96,9 +96,10 @@ export class ExpenseForm {
   )
 
   deleteExpense() {
-    this.deleting.set(true)
     const expenseId = this.expenseId()
+
     if (expenseId) {
+      this.deleting.set(true)
       this.expenseService
         .deleteExpense(expenseId)
         .pipe(finalize(() => this.deleting.set(false)))

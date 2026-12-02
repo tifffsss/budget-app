@@ -9,7 +9,7 @@
     <form [formRoot]="categoryForm">
       <div class="field">
         <label for="title">Titre</label>
-        <input type="text" [formField]="categoryForm.name" id="title" pInputText class="w-full" />
+        <input [formField]="categoryForm.name" id="title" pInputText class="w-full" />
         @if (categoryForm.name().touched() && categoryForm.name().invalid()) {
           @for (error of categoryForm.name().errors(); track error.kind) {
             <small class="invalid-feedback">{{ error.message }}</small>
@@ -29,7 +29,7 @@
         </div>
       </div>
       @for (error of categoryForm().errors(); track error.kind) {
-        <small class="block mb-3" style="color: var(--p-red-500)">{{ error.message }}</small>
+        <small class="invalid-feedback block mb-3">{{ error.message }}</small>
       }
       <div class="flex justify-content-end gap-2">
         <button pButton type="button" (click)="closed.emit()" severity="secondary">Annuler</button>

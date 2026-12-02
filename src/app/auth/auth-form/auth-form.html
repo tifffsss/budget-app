@@ -2,7 +2,7 @@
   <form [formRoot]="loginForm">
     <div class="field">
       <label for="username">Nom d'utilisateur</label>
-      <input type="text" [formField]="loginForm.username" pInputText id="username" class="w-full" />
+      <input [formField]="loginForm.username" pInputText id="username" class="w-full" />
       @if (loginForm.username().touched() && loginForm.username().invalid()) {
         @for (error of loginForm.username().errors(); track error.kind) {
           <small class="invalid-feedback">{{ error.message }}</small>
