@@ -4,7 +4,8 @@ Application de suivi de dépenses : création de dépenses par catégorie
 et visualisation du total par rapport à un budget mensuel.
 
 Projet d'entraînement sur Angular 22 (signals, Signal Forms, PrimeNG, routing, guards, authentification).
-Le frontend est codé à la main. Le backend a été réalisé avec Claude Code (API REST NestJS qui stocke les données dans un fichier JSON).
+Le frontend est codé à la main. 
+Le backend a été réalisé avec Claude Code (API REST NestJS qui stocke les données dans un fichier JSON) : [budget-app-backend](https://github.com/tifffsss/budget-app-backend)
 
 <p align="center">
   <img src="docs/screenshot.png" alt="Liste des dépenses avec le total" width="300">
