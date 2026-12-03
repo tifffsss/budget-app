@@ -1,4 +1,13 @@
 <header class="app-header">
+  <p-datepicker
+    [(ngModel)]="monthStore.selectedMonth"
+    view="month"
+    dateFormat="MM"
+    [readonlyInput]="true"
+    [showIcon]="true"
+    [iconDisplay]="'input'"
+    ariaLabel="Sélectionner le mois"
+  />
   <button
     pButton
     text
@@ -15,9 +24,8 @@
   </button>
 
   @if (authService.currentUser(); as currentUser) {
-    <button pButton text (click)="logout()">
+    <button pButton text (click)="logout()" aria-label="Logout">
       <i class="pi pi-sign-out"></i>
-      Logout
     </button>
   } @else {
     <a pButton text [routerLink]="['/auth']">

@@ -3,10 +3,13 @@ import { ButtonDirective } from 'primeng/button'
 import { Router, RouterLink } from '@angular/router'
 import { AuthService } from '../auth/auth-service'
 import { MessageService } from 'primeng/api'
+import { DatePicker } from 'primeng/datepicker'
+import { MonthStore } from '../shared/month-store'
+import { FormsModule } from '@angular/forms'
 
 @Component({
   selector: 'app-header',
-  imports: [ButtonDirective, RouterLink],
+  imports: [ButtonDirective, RouterLink, DatePicker, FormsModule],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
@@ -16,6 +19,7 @@ export class Header {
   router = inject(Router)
   authService = inject(AuthService)
   messageService = inject(MessageService)
+  monthStore = inject(MonthStore)
 
   constructor() {
     effect(() => {

@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { CategoryList } from './category-list'
+import { testProviders } from '../../../testing/test-providers'
 
 describe('CategoryList', () => {
   let component: CategoryList
@@ -8,14 +9,21 @@ describe('CategoryList', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CategoryList],
+      providers: testProviders,
     }).compileComponents()
 
     fixture = TestBed.createComponent(CategoryList)
     component = fixture.componentInstance
-    await fixture.whenStable()
+    // await fixture.whenStable()
   })
 
   it('should create', () => {
     expect(component).toBeTruthy()
+  })
+
+  it('should display the page title', () => {
+    fixture.detectChanges()
+    const title = (fixture.nativeElement as HTMLElement).querySelector('h1')
+    expect(title?.textContent).toContain('Catégories')
   })
 })

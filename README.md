@@ -44,6 +44,5 @@ Puis ouvrir http://localhost:4200
 
 - Page Budget avec l'analyse des dépenses (graphique en barres par catégorie)
 - Modifier le budget à ne pas dépasser (2000 € par défaut pour l'instant)
-- Filtrer les dépenses par mois
 - Améliorer l'UX et le design
 - Compléter les tests unitaires
