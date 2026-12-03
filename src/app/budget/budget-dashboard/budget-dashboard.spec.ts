@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { BudgetDashbord } from './budget-dashbord'
+import { BudgetDashboard } from './budget-dashboard'
 import { testProviders } from '../../../testing/test-providers'
 
-describe('BudgetDashbord', () => {
-  let component: BudgetDashbord
-  let fixture: ComponentFixture<BudgetDashbord>
+describe('BudgetDashboard', () => {
+  let component: BudgetDashboard
+  let fixture: ComponentFixture<BudgetDashboard>
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BudgetDashbord],
+      imports: [BudgetDashboard],
       providers: testProviders,
     }).compileComponents()
 
-    fixture = TestBed.createComponent(BudgetDashbord)
+    fixture = TestBed.createComponent(BudgetDashboard)
     component = fixture.componentInstance
     // await fixture.whenStable()
   })

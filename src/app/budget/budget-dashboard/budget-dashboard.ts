@@ -20,11 +20,11 @@ const COLORS = [
 
 @Component({
   imports: [MeterGroupModule],
-  selector: 'app-budget-dashbord',
-  styleUrl: './budget-dashbord.scss',
-  templateUrl: './budget-dashbord.html',
+  selector: 'app-budget-dashboard',
+  styleUrl: './budget-dashboard.scss',
+  templateUrl: './budget-dashboard.html',
 })
-export class BudgetDashbord {
+export class BudgetDashboard {
   expenseService = inject(ExpenseService)
   monthStore = inject(MonthStore)
 
