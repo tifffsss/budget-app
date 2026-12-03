@@ -40,17 +40,19 @@ export class BudgetDashboard {
 
   readonly totalByCategory = computed(() => {
     const totals: MeterItem[] = []
-    let c = 0;
+
     for (const e of this.monthExpenses()) {
       const existing = totals.find((t) => t.label === e.category.name)
 
       if (existing) {
         existing.value += e.amount
       } else {
-        totals.push({ label: e.category.name, value: e.amount, color: COLORS[c] })
+        totals.push({
+          label: e.category.name,
+          value: e.amount,
+          color: COLORS[totals.length % COLORS.length] // temporaire : ajouter une couleur aux catégories dans le backend
+        })
       }
-      // temporaire. Ajouter color dans backend pour les categories
-      c = c < COLORS.length - 1 ? c + 1 : 0
     }
 
     return totals
