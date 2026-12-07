@@ -28,3 +28,16 @@
   font-size: 1.2rem;
   font-weight: 700;
 }
+
+.expense-total {
+  p {
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin: 0;
+
+    span {
+      padding: var(--p-button-padding-y) 0;
+      display: block;
+    }
+  }
+}

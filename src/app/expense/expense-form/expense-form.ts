@@ -9,7 +9,6 @@ import { ExpenseInput } from '../expense.model'
 import { MessageService } from 'primeng/api'
 import { ExpenseService } from '../expense-service'
 import { CategoryService } from '../../category/category-service'
-import { toSignal } from '@angular/core/rxjs-interop'
 import { Card } from 'primeng/card'
 import { Router, RouterLink } from '@angular/router'
 

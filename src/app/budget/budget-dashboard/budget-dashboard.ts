@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core'
-import { MeterGroupModule } from 'primeng/metergroup';
-import { ExpenseService } from '../../expense/expense-service';
-import { MonthStore } from '../../shared/month-store';
+import { MeterGroupModule } from 'primeng/metergroup'
+import { ExpenseService } from '../../expense/expense-service'
+import { MonthStore } from '../../shared/month-store'
 
 interface MeterItem {
   label: string
@@ -15,7 +15,7 @@ const COLORS = [
   'var(--p-orange-500)',
   'var(--p-pink-500)',
   'var(--p-cyan-500)',
-  'var(--p-amber-500)'
+  'var(--p-amber-500)',
 ]
 
 @Component({
@@ -34,9 +34,7 @@ export class BudgetDashboard {
     this.expenses.value().filter((e) => e.date.startsWith(this.monthStore.monthKey())),
   )
 
-  readonly total = computed(() =>
-    this.monthExpenses().reduce((sum, e) => sum + e.amount, 0),
-  )
+  readonly total = computed(() => this.monthExpenses().reduce((sum, e) => sum + e.amount, 0))
 
   readonly totalByCategory = computed(() => {
     const totals: MeterItem[] = []
@@ -50,7 +48,7 @@ export class BudgetDashboard {
         totals.push({
           label: e.category.name,
           value: e.amount,
-          color: COLORS[totals.length % COLORS.length] // temporaire : ajouter une couleur aux catégories dans le backend
+          color: COLORS[totals.length % COLORS.length], // temporaire : ajouter une couleur aux catégories dans le backend
         })
       }
     }

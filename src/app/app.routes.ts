@@ -33,6 +33,7 @@ export const routes: Routes = [
   },
   {
     path: 'budget',
-    loadComponent: () => import('./budget/budget-dashboard/budget-dashboard').then((m) => m.BudgetDashboard),
+    loadComponent: () =>
+      import('./budget/budget-dashboard/budget-dashboard').then((m) => m.BudgetDashboard),
   },
 ]

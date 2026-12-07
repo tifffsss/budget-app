@@ -16,6 +16,11 @@ import { authInterceptor } from './auth/auth-interceptor'
 import { firstValueFrom } from 'rxjs'
 import { AuthService } from './auth/auth-service'
 import { provideSignalFormsConfig } from '@angular/forms/signals'
+import { LOCALE_ID } from '@angular/core'
+import { registerLocaleData } from '@angular/common'
+import localeFr from '@angular/common/locales/fr'
+
+registerLocaleData(localeFr)
 
 const MyPreset = definePreset(Aura, {
   semantic: {
@@ -59,6 +64,7 @@ const MyPreset = definePreset(Aura, {
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    { provide: LOCALE_ID, useValue: 'fr-FR' },
     provideAppInitializer(() => firstValueFrom(inject(AuthService).loadCurrentUser())),
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),

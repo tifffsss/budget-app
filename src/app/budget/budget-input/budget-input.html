@@ -1,0 +1,25 @@
+<div>
+  <button pButton type="button" (click)="formVisible.set(true)">
+    {{ budget() | currency: 'EUR' }}
+    <i class="pi pi-pencil"></i>
+  </button>
+</div>
+
+<p-dialog
+  header="Budget du mois"
+  [(visible)]="formVisible"
+  [modal]="true"
+  [style]="{ width: '30rem' }"
+>
+  <div>
+    <label for="budget">Budget : </label>
+    <p-inputnumber
+      inputId="budget"
+      [formField]="budgetForm.amount"
+      mode="currency"
+      currency="EUR"
+      [min]="0"
+    />
+    <button pButton (click)="save()" class="mx-2">Valider</button>
+  </div>
+</p-dialog>

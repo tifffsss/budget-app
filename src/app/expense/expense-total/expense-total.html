@@ -1,5 +1,12 @@
-<p>Total des dépenses:</p>
-
+<div class="expense-total flex justify-content-between align-items-top">
+  <p>
+    Dépenses: <span>-{{ total() | currency: 'EUR' }}</span>
+  </p>
+  <p>Budget: <app-budget-input /></p>
+  <p>
+    Restant: <span>{{ restant() | currency: 'EUR' }}</span>
+  </p>
+</div>
 <div
   class="ring"
   [style.--progress]="progress()"
