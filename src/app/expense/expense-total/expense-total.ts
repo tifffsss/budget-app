@@ -16,6 +16,9 @@ export class ExpenseTotal {
 
   budget = computed(() => this.budgetService.budgetResource.value()?.amount ?? 0)
   total = computed(() => this.expenses().reduce((sum, e) => sum + e.amount, 0))
-  progress = computed(() => `${Math.min((this.total() / this.budget()) * 100, 100)}%`)
+  progress = computed(() => {
+    if (this.budget() <= 0) return '0%'
+    return `${Math.min((this.total() / this.budget()) * 100, 100)}%`
+  })
   restant = computed(() => this.budget() - this.total())
 }

@@ -43,6 +43,5 @@ Puis ouvrir http://localhost:4200
 ## Reste à faire
 
 - Page Budget avec l'analyse des dépenses (graphique en barres par catégorie)
-- Modifier le budget à ne pas dépasser (2000 € par défaut pour l'instant)
 - Améliorer l'UX et le design
 - Compléter les tests unitaires

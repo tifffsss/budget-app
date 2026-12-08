@@ -2,6 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { ExpenseList } from './expense-list'
 import { testProviders } from '../../../testing/test-providers'
 import { HttpTestingController } from '@angular/common/http/testing'
+import { BudgetService } from '../../budget/budget-service'
+import { createFakeBudgetService } from '../../../testing/fake-budget-service'
 
 describe('ExpenseList', () => {
   let component: ExpenseList
@@ -10,7 +12,10 @@ describe('ExpenseList', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ExpenseList],
-      providers: testProviders,
+      providers: [
+        ...testProviders,
+        { provide: BudgetService, useValue: createFakeBudgetService() },
+      ]
     }).compileComponents()
 
     fixture = TestBed.createComponent(ExpenseList)
