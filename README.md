@@ -11,6 +11,7 @@ Le backend a été réalisé avec Claude Code (API REST NestJS qui stocke les do
   <img src="docs/screenshot.png" alt="Liste des dépenses avec le total" width="300">
   <img src="docs/screenshot2.png" alt="Formulaire de création de dépense" width="300">
   <img src="docs/screenshot3.png" alt="Liste des catégories" width="300">
+  <img src="docs/screenshot4.png" alt="Graphique des dépenses" width="300">
 </p>
 
 ## Fonctionnalités
